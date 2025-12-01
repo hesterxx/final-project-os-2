@@ -1,0 +1,286 @@
+@import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
+
+@font-face {
+  font-family: "satoshi-regular";
+  src: url("/src/assets/fonts/Satoshi-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "satoshi-medium";
+  src: url("/src/assets/fonts/Satoshi-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "satoshi-bold";
+  src: url("/src/assets/fonts/Satoshi-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "satoshi-black";
+  src: url("/src/assets/fonts/Satoshi-Black.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+}
+
+:root {
+  --radius: 1rem;
+  --background: #1a0f0f;
+  --foreground: #fef5f5;
+  --card: rgba(60, 20, 20, 0.95);
+  --card-foreground: #fef5f5;
+  --popover: rgba(26, 15, 15, 0.98);
+  --popover-foreground: #fef5f5;
+  --primary: #DC143C;
+  --primary-foreground: #1a0f0f;
+  --secondary: #3c1414;
+  --secondary-foreground: #fef5f5;
+  --muted: #5a2a2a;
+  --muted-foreground: #c9a9a9;
+  --accent: #E63946;
+  --accent-foreground: #fef5f5;
+  --destructive: #ff6b6b;
+  --border: #6a3a3a;
+  --input: #3c1414;
+  --ring: #DC143C;
+  --chart-1: oklch(0.646 0.222 0);
+  --chart-2: oklch(0.6 0.118 350);
+  --chart-3: oklch(0.398 0.07 340);
+  --chart-4: oklch(0.828 0.189 10);
+  --chart-5: oklch(0.769 0.188 355);
+  --sidebar: #3c1414;
+  --sidebar-foreground: #fef5f5;
+  --sidebar-primary: #DC143C;
+  --sidebar-primary-foreground: #1a0f0f;
+  --sidebar-accent: #E63946;
+  --sidebar-accent-foreground: #fef5f5;
+  --sidebar-border: #6a3a3a;
+  --sidebar-ring: #DC143C;
+}
+
+.dark {
+  --background: #1a0f0f;
+  --foreground: #fef5f5;
+  --card: rgba(60, 20, 20, 0.95);
+  --card-foreground: #fef5f5;
+  --popover: rgba(26, 15, 15, 0.98);
+  --popover-foreground: #fef5f5;
+  --primary: #DC143C;
+  --primary-foreground: #1a0f0f;
+  --secondary: #3c1414;
+  --secondary-foreground: #fef5f5;
+  --muted: #5a2a2a;
+  --muted-foreground: #c9a9a9;
+  --accent: #E63946;
+  --accent-foreground: #fef5f5;
+  --destructive: #ff6b6b;
+  --border: #6a3a3a;
+  --input: #3c1414;
+  --ring: #DC143C;
+}
+
+* {
+  border-color: #6a3a3a;
+}
+
+body {
+  background-color: #1a0f0f;
+  color: #fef5f5;
+  font-family: "Inter", "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a0f0f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #6a3a3a;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #DC143C;
+}
+
+/* ===========================================
+   MODERN GLASSMORPHISM UI – GLOBAL OVERRIDES
+   Frosted glass surfaces, neon edges, soft glow
+   =========================================== */
+
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.08);
+  --glass-bg-light: rgba(255, 255, 255, 0.15);
+  --glass-border: rgba(255, 255, 255, 0.25);
+
+  --text: #ffffff;
+  --text-muted: #d1d5db;
+
+  --primary: #38bdf8;              /* Sky blue glow */
+  --primary-glow: rgba(56, 189, 248, 0.55);
+
+  --shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.25);
+
+  --radius: 16px;
+}
+
+/* ===========================================
+   GLOBAL BACKGROUND
+   =========================================== */
+body,
+.bg-white,
+.bg-gray-900,
+.bg-gray-800,
+.bg-gray-700 {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%) !important;
+  color: var(--text) !important;
+}
+
+/* ===========================================
+   GLASS CARDS / PANELS
+   =========================================== */
+.card,
+.bg-card,
+.bg-white,
+.bg-gray-800,
+.bg-gray-900,
+.shadow,
+.shadow-md,
+.shadow-lg {
+  background: var(--glass-bg) !important;
+  border: 1px solid var(--glass-border) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  box-shadow: var(--shadow-glass) !important;
+  border-radius: var(--radius) !important;
+  color: var(--text) !important;
+}
+
+/* Stronger glass */
+.glass-strong {
+  background: var(--glass-bg-light) !important;
+}
+
+/* ===========================================
+   BUTTONS (Frosted neon)
+   =========================================== */
+button,
+.btn,
+.bg-blue-500,
+.bg-primary {
+  background: var(--glass-bg-light) !important;
+  border: 1px solid var(--primary) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  color: var(--text) !important;
+  border-radius: 12px !important;
+  transition: 0.25s ease !important;
+}
+
+button:hover,
+.btn:hover {
+  background: var(--primary-glow) !important;
+  box-shadow: 0 0 20px var(--primary-glow) !important;
+}
+
+/* ===========================================
+   INPUTS (Glass fields)
+   =========================================== */
+input,
+textarea,
+select,
+.bg-gray-200,
+.bg-gray-300 {
+  background: var(--glass-bg) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--glass-border) !important;
+  backdrop-filter: blur(10px) !important;
+  border-radius: 10px !important;
+  padding: 0.55rem 0.75rem !important;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 12px var(--primary-glow) !important;
+}
+
+/* Placeholder */
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-muted) !important;
+}
+
+/* ===========================================
+   SIDEBAR / NAVIGATION
+   =========================================== */
+nav,
+aside,
+.sidebar {
+  background: var(--glass-bg-light) !important;
+  border-right: 1px solid var(--glass-border) !important;
+  backdrop-filter: blur(24px) !important;
+  -webkit-backdrop-filter: blur(24px) !important;
+  box-shadow: var(--shadow-glass) !important;
+}
+
+/* ===========================================
+   TEXT COLOR OVERRIDES
+   =========================================== */
+.text-gray-500,
+.text-slate-500,
+.text-gray-400 {
+  color: var(--text-muted) !important;
+}
+
+.text-blue-500,
+.text-indigo-500,
+.text-cyan-500 {
+  color: var(--primary) !important;
+}
+
+/* ===========================================
+   BORDERS
+   =========================================== */
+.border,
+.border-gray-200,
+.border-gray-600 {
+  border-color: var(--glass-border) !important;
+}
+
+/* ===========================================
+   SCROLLBAR (Frosted)
+   =========================================== */
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--glass-border);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
